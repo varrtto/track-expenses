@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@base-ui/react/button';
 import { supabase } from '@lib/supabase';
 import FormInput from '@components/FormInput';
 
@@ -65,11 +66,11 @@ export default function Auth() {
           {error && <div className="error-message">{error}</div>}
           {message && <div className="success-message">{message}</div>}
 
-          <button type="submit" className="btn btn-primary" disabled={loading}>
+          <Button type="submit" className="btn btn-primary" disabled={loading}>
             {loading ? 'Cargando...' : isSignUp ? 'Crear Cuenta' : 'Iniciar Sesión'}
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             className="btn btn-link"
             onClick={() => {
@@ -81,7 +82,7 @@ export default function Auth() {
             {isSignUp
               ? '¿Ya tienes cuenta? Inicia sesión'
               : '¿No tienes cuenta? Regístrate'}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

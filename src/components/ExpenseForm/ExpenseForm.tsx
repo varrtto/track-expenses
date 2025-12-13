@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'tabler-icons-react';
+import { Button } from '@base-ui/react/button';
 import type { Expense } from '@types';
 import { useAppStore } from '@store/appStore';
 import FormInput from '@components/FormInput';
@@ -95,10 +96,10 @@ export default function ExpenseForm() {
            />
          </div>
 
-        <button type="submit" className={styles.button} disabled={loading}>
+        <Button type="submit" className={styles.button} disabled={loading}>
           <Plus size={18} style={{ marginRight: '0.5rem' }} />
           {loading ? 'Agregando...' : 'Agregar Gasto'}
-        </button>
+        </Button>
       </form>
     </div>
   );

@@ -10,16 +10,36 @@
   color: var(--gray-700);
 }
 
-.group select {
+.group select,
+.select {
   padding: 0.625rem;
   border: 1px solid var(--gray-300);
   border-radius: var(--border-radius);
   font-size: 1rem;
   transition: border-color 0.2s;
+  width: 100%;
+  background: white;
+  cursor: pointer;
 }
 
-.group select:focus {
+.group select:focus,
+.select:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.option {
+  padding: 0.5rem 0.625rem;
+  cursor: pointer;
+}
+
+.option:hover,
+.option[data-highlighted] {
+  background-color: var(--gray-100);
+}
+
+.option[data-selected] {
+  background-color: var(--primary);
+  color: white;
 }

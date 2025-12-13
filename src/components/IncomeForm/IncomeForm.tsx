@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'tabler-icons-react';
+import { Button } from '@base-ui/react/button';
 import { useAppStore } from '@store/appStore';
 import type { Income } from '@types';
 import FormInput from '@components/FormInput';
@@ -106,10 +107,10 @@ export default function IncomeForm() {
            onChange={(e) => setFormData({ ...formData, notes: e })}
          />
 
-        <button type="submit" className={styles.button} disabled={loading}>
+        <Button type="submit" className={styles.button} disabled={loading}>
           <Plus size={18} style={{ marginRight: '0.5rem' }} />
           {loading ? 'Registrando...' : 'Registrar Ingreso'}
-        </button>
+        </Button>
       </form>
     </div>
   );

@@ -1,3 +1,4 @@
+import { Select } from '@base-ui/react/select';
 import styles from './FormSelect.module.css';
 
 interface FormSelectProps {
@@ -16,13 +17,25 @@ export default function FormSelect({
   return (
     <div className={styles.group}>
       <label>{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <Select.Root value={value} onValueChange={(newValue) => onChange(newValue as string)}>
+        <Select.Trigger className={styles.select}>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Backdrop />
+          <Select.Positioner>
+            <Select.Popup>
+              <Select.List>
+                {options.map((option) => (
+                  <Select.Item key={option.value} value={option.value} className={styles.option}>
+                    <Select.ItemText>{option.label}</Select.ItemText>
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
     </div>
   );
 }

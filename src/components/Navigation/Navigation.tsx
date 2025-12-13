@@ -1,3 +1,4 @@
+import { Tabs } from '@base-ui/react/tabs';
 import * as Icons from 'tabler-icons-react';
 import styles from './Navigation.module.css';
 
@@ -15,20 +16,23 @@ export default function Navigation({ activeTab, onTabChange }: NavigationProps) 
   ];
 
   return (
-    <nav className={styles.nav}>
-      {tabs.map(tab => {
-        const IconComponent = tab.icon;
-        return (
-          <button
-            key={tab.id}
-            className={`${styles.btn} ${activeTab === tab.id ? styles.active : ''}`}
-            onClick={() => onTabChange(tab.id)}
-          >
-            <IconComponent size={20} style={{ marginRight: '0.5rem' }} />
-            {tab.label}
-          </button>
-        );
-      })}
-    </nav>
+    <Tabs.Root value={activeTab} onValueChange={(newValue) => onTabChange(newValue as typeof activeTab)} className={styles.nav}>
+      <Tabs.List className={styles.list}>
+        {tabs.map(tab => {
+          const IconComponent = tab.icon;
+          return (
+            <Tabs.Tab
+              key={tab.id}
+              value={tab.id}
+              className={`${styles.btn} ${activeTab === tab.id ? styles.active : ''}`}
+            >
+              <IconComponent size={20} style={{ marginRight: '0.5rem' }} />
+              {tab.label}
+            </Tabs.Tab>
+          );
+        })}
+        <Tabs.Indicator className={styles.indicator} />
+      </Tabs.List>
+    </Tabs.Root>
   );
 }

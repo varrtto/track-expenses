@@ -1,3 +1,4 @@
+import { Input } from '@base-ui/react/input';
 import styles from './FormInput.module.css';
 
 interface FormInputProps {
@@ -22,13 +23,14 @@ export default function FormInput({
   return (
     <div className={styles.group}>
       <label>{label}</label>
-      <input
+      <Input
         type={type}
         placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+        value={String(value)}
+        onValueChange={(value) => onChange(value)}
         step={step}
         required={required}
+        className={styles.input}
       />
     </div>
   );

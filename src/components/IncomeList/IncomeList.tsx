@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@base-ui/react/button';
 import { Trash } from 'tabler-icons-react';
 import { useAppStore } from '@store/appStore';
 import styles from './IncomeList.module.css';
@@ -96,14 +97,14 @@ export default function IncomeList() {
                     </div>
                   )}
                 </div>
-                <button
+                <Button
                   onClick={() => handleDelete(income.id)}
                   className={styles.deleteButton}
                   title="Eliminar"
                   disabled={deletingId === income.id}
                 >
                   {deletingId === income.id ? '...' : <Trash size={18} />}
-                </button>
+                </Button>
               </div>
             ))}
           </div>

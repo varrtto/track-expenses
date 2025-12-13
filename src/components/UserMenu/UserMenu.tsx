@@ -1,3 +1,4 @@
+import { Button } from '@base-ui/react/button';
 import { Logout, User } from 'tabler-icons-react';
 import styles from './UserMenu.module.css';
 
@@ -9,12 +10,12 @@ interface UserMenuProps {
 export default function UserMenu({ onLogout }: UserMenuProps) {
   return (
     <div className={styles.userMenu}>
-      <button className={styles.logoutBtn}>
+      <Button className={styles.logoutBtn}>
         <User size={18} />
-      </button>
-      <button className={styles.logoutBtn} onClick={onLogout}>
+      </Button>
+      <Button className={styles.logoutBtn} onClick={onLogout}>
         <Logout size={18} />
-      </button>
+      </Button>
     </div>
   );
 }

@@ -5,6 +5,13 @@
   border-bottom: 1px solid var(--gray-200);
   padding: 0 2rem;
   box-shadow: var(--shadow);
+  position: relative;
+}
+
+.list {
+  display: flex;
+  width: 100%;
+  gap: 0;
 }
 
 .btn {
@@ -21,6 +28,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 0;
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  border-radius: 0;
 }
 
 .btn:hover {
@@ -28,9 +46,17 @@
   background-color: var(--gray-50);
 }
 
-.btn.active {
+.btn[data-selected] {
   color: var(--primary);
   border-bottom-color: var(--primary);
+}
+
+.indicator {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--primary);
+  transition: all 0.2s;
 }
 
 @media (max-width: 768px) {

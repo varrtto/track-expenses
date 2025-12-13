@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@base-ui/react/button';
 import { Trash } from 'tabler-icons-react';
 import { useAppStore } from '@store/appStore';
 import styles from './ExchangeList.module.css';
@@ -71,14 +72,14 @@ export default function ExchangeList() {
                     </div>
                   )}
                 </div>
-                <button
+                <Button
                   onClick={() => handleDelete(exchange.id)}
                   className={styles.deleteButton}
                   title="Eliminar"
                   disabled={deletingId === exchange.id}
                 >
                   {deletingId === exchange.id ? '...' : <Trash size={18} />}
-                </button>
+                </Button>
               </div>
             ))}
           </div>
