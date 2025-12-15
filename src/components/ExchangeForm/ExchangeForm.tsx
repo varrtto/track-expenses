@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Plus } from 'tabler-icons-react';
 import { Button } from '@base-ui/react/button';
 import { useAppStore } from '@store/appStore';
+import { useToast } from '@hooks/useToast';
 import FormInput from '@components/FormInput';
 import styles from './ExchangeForm.module.css';
 
 export default function ExchangeForm() {
   const addExchange = useAppStore((state) => state.addExchange);
+  const { showSuccess, showError } = useToast();
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
     fromAmount: '',
@@ -33,6 +35,11 @@ export default function ExchangeForm() {
         notes: formData.notes || undefined,
       });
 
+      showSuccess(
+        'Cambio registrado',
+        `$${from.toFixed(2)} USD → ₱${to.toFixed(2)} ARS (Tasa: ${rate.toFixed(2)})`
+      );
+
       setFormData({
         date: new Date().toISOString().split('T')[0],
         fromAmount: '',
@@ -41,7 +48,7 @@ export default function ExchangeForm() {
       });
     } catch (error) {
       console.error('Error adding exchange:', error);
-      alert('Error al registrar el cambio. Por favor intenta de nuevo.');
+      showError('Error', 'No se pudo registrar el cambio. Por favor intenta de nuevo.');
     } finally {
       setLoading(false);
     }

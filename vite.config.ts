@@ -12,6 +12,7 @@ export default defineConfig({
       '@types': path.resolve(__dirname, './src/types.ts'),
       '@assets': path.resolve(__dirname, './src/assets'),
       '@lib': path.resolve(__dirname, './src/lib'),
+      '@hooks': path.resolve(__dirname, './src/hooks'),
     },
   },
 })

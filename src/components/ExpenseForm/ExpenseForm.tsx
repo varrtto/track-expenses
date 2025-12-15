@@ -3,6 +3,7 @@ import { Plus } from 'tabler-icons-react';
 import { Button } from '@base-ui/react/button';
 import type { Expense } from '@types';
 import { useAppStore } from '@store/appStore';
+import { useToast } from '@hooks/useToast';
 import FormInput from '@components/FormInput';
 import FormSelect from '@components/FormSelect';
 import styles from './ExpenseForm.module.css';
@@ -15,6 +16,7 @@ const CURRENCIES = [
 
 export default function ExpenseForm() {
   const addExpense = useAppStore((state) => state.addExpense);
+  const { showSuccess, showError } = useToast();
   const [formData, setFormData] = useState<Omit<Expense, 'id'>>({
     date: new Date().toISOString().split('T')[0],
     description: '',
@@ -38,6 +40,12 @@ export default function ExpenseForm() {
         category: formData.category,
       });
 
+      const currencySymbol = formData.currency === 'USD' ? '$' : '₱';
+      showSuccess(
+        'Gasto agregado',
+        `${formData.description} - ${currencySymbol}${formData.amount.toFixed(2)}`
+      );
+
       setFormData({
         date: new Date().toISOString().split('T')[0],
         description: '',
@@ -47,7 +55,7 @@ export default function ExpenseForm() {
       });
     } catch (error) {
       console.error('Error adding expense:', error);
-      alert('Error al agregar el gasto. Por favor intenta de nuevo.');
+      showError('Error', 'No se pudo agregar el gasto. Por favor intenta de nuevo.');
     } finally {
       setLoading(false);
     }

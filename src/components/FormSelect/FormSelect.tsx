@@ -25,7 +25,7 @@ export default function FormSelect({
           <Select.Backdrop />
           <Select.Positioner>
             <Select.Popup>
-              <Select.List>
+              <Select.List style={{ width: '100%' }}>
                 {options.map((option) => (
                   <Select.Item key={option.value} value={option.value} className={styles.option}>
                     <Select.ItemText>{option.label}</Select.ItemText>

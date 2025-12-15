@@ -1,9 +1,10 @@
-import { useState } from 'react';
 import { Button } from '@base-ui/react/button';
-import { supabase } from '@lib/supabase';
 import FormInput from '@components/FormInput';
+import { useSupabase } from '@hooks/useSupabase';
+import { useState } from 'react';
 
 export default function Auth() {
+  const { signUp, signIn } = useSupabase();
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,23 +20,21 @@ export default function Auth() {
 
     try {
       if (isSignUp) {
-        const { error: signUpError } = await supabase.auth.signUp({
-          email,
-          password,
-        });
+        const { error: signUpError } = await signUp(email, password);
 
         if (signUpError) throw signUpError;
         setMessage('¡Cuenta creada! Revisa tu email para confirmar tu cuenta.');
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+        const { error: signInError } = await signIn(email, password);
 
         if (signInError) throw signInError;
       }
-    } catch (err: any) {
-      setError(err.message || 'Ocurrió un error');
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('Ocurrió un error desconocido');
+      }
     } finally {
       setLoading(false);
     }

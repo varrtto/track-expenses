@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus } from 'tabler-icons-react';
 import { Button } from '@base-ui/react/button';
 import { useAppStore } from '@store/appStore';
+import { useToast } from '@hooks/useToast';
 import type { Income } from '@types';
 import FormInput from '@components/FormInput';
 import FormSelect from '@components/FormSelect';
@@ -15,6 +16,7 @@ const CURRENCIES = [
 
 export default function IncomeForm() {
   const addIncome = useAppStore((state) => state.addIncome);
+  const { showSuccess, showError } = useToast();
   const [formData, setFormData] = useState<Omit<Income, 'id'>>({
     date: new Date().toISOString().split('T')[0],
     description: '',
@@ -40,6 +42,12 @@ export default function IncomeForm() {
         notes: formData.notes || undefined,
       });
 
+      const currencySymbol = formData.currency === 'USD' ? '$' : '₱';
+      showSuccess(
+        'Ingreso registrado',
+        `${formData.description} - ${currencySymbol}${formData.amount.toFixed(2)}`
+      );
+
       setFormData({
         date: new Date().toISOString().split('T')[0],
         description: '',
@@ -50,7 +58,7 @@ export default function IncomeForm() {
       });
     } catch (error) {
       console.error('Error adding income:', error);
-      alert('Error al registrar el ingreso. Por favor intenta de nuevo.');
+      showError('Error', 'No se pudo registrar el ingreso. Por favor intenta de nuevo.');
     } finally {
       setLoading(false);
     }
